@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nullscape launcher</title>
+<meta name="claude:search" content="Home page of Nullscape, a fan-made launcher for Minecraft: Java Edition on Windows, with a customizable in-game HUD mod. It shows the HUD styles, lists all 25 HUD modules, and explains how Microsoft sign-in and the ownership check work. Red and black, with a pixel-art hooded face. Also called a Minecraft client or HUD client site.">
+<meta name="description" content="Nullscape is a fan-made launcher for Minecraft: Java Edition with Fabric mods and a HUD you can fully customize.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Jersey+10&display=swap">
+<style>
+:root{color-scheme:dark;--red:#cf142a;--deep:#a50e20;--ink:#fff;--void:#0b090d;--void2:#16131a;--soft:#c9c3cd;--line:#38323f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--void);color:var(--ink);font:17px/1.55 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Jersey 10","Segoe UI",sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(76px,13vw,150px);line-height:.82}
+h2{font-size:clamp(40px,6vw,60px)}
+h3{font-size:30px}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+img{display:block;width:100%;height:auto}
+.in{width:min(1240px,100%);margin-inline:auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+
+/* hero */
+.hero{position:relative;background:var(--red);overflow:hidden;padding:0 max(5vw,18px)}
+.hero::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(var(--deep),var(--deep)) 0 24%/58% 26px no-repeat,
+ linear-gradient(var(--deep),var(--deep)) 100% 41%/46% 52px no-repeat,
+ linear-gradient(var(--deep),var(--deep)) 0 86%/72% 64px no-repeat}
+.hero>*{position:relative}
+nav{display:flex;flex-wrap:wrap;gap:4px 26px;padding-block:14px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.lead{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:end}
+.say{align-self:center;padding-block:28px 56px;display:grid;gap:20px}
+.say p{font-size:clamp(18px,2.2vw,21px);max-width:36ch}
+.state{font-size:16px!important;font-weight:600;border-top:3px solid #fff;padding-top:14px}
+.face{display:block;width:100%;height:auto;max-height:620px}
+.notice{background:#fff;color:#17131a;font-weight:700;padding:16px max(5vw,18px)}
+.notice p{max-width:none}
+
+/* hud */
+.head{display:grid;gap:14px;margin-bottom:28px}
+.head p{color:var(--soft)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:600 16px/1 Figtree,"Segoe UI",sans-serif;min-height:46px;padding:0 20px;color:#fff;background:var(--void2);border:2px solid var(--line);cursor:pointer}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.shot{border:3px solid var(--line);background:#000}
+.cap{color:var(--soft);font-size:15px;margin-top:10px}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:48px}
+.mods ul{list-style:none;margin:12px 0 0;padding:0}
+.mods li{padding:9px 0;border-top:1px solid var(--line)}
+.mods p{color:var(--soft)}
+
+/* launcher */
+.red{background:var(--red)}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.two dl{margin:22px 0 0}
+.two dt{font-weight:700;margin-top:16px}
+.two dd{margin:2px 0 0}
+.red .shot{border-color:#17131a}
+
+/* sign-in */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none;border:3px solid var(--line)}
+.steps li{padding:26px 24px;background:var(--void2)}
+.steps li+li{border-left:3px solid var(--line)}
+.steps p{color:var(--soft);margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:40px}
+.facts b{display:block}
+.facts p{color:var(--soft)}
+footer{background:#fff;color:#17131a;padding:36px max(5vw,18px)}
+footer .in{display:grid;gap:12px}
+footer strong{font-size:18px}
+@media(max-width:760px){
+ .lead,.two,.mods,.steps,.facts{grid-template-columns:minmax(0,1fr)}
+ nav{column-gap:16px}
+ .say{padding-block:12px 0}
+ .face{max-height:380px}
+ .steps li+li{border-left:0;border-top:3px solid var(--line)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <nav aria-label="Page">
+      <a href="#hud">The HUD</a><a href="#launcher">The launcher</a><a href="#sign-in">Sign-in</a><a href="#about">Contact</a>
+    </nav>
+    <div class="lead">
+      <div class="say">
+        <h1>Nullscape</h1>
+        <p>A fan-made launcher for Minecraft: Java Edition, with Fabric mods and a HUD you can take apart and rebuild.</p>
+        <p class="state">In development for Windows 10 and 11. There is no public download yet.</p>
+      </div>
+      <svg class="face" viewBox="-4 -1 20 17" preserveAspectRatio="xMidYMax meet" shape-rendering="crispEdges" role="img" aria-label="Pixel art of a hooded figure with an empty black face and two red eyes">
+        <path fill="#7f0917" d="M5 1h6v1h1v1h1v1h1v6h2v7H-1v-4h3z"/>
+        <path fill="#17141c" d="M3 11h6v1h3v1h2v1h1v4H-3v-4h1v-1h2v-1h3z"/>
+        <path fill="#26222e" d="M0 12h3v1h1v5H3v-4H0v1h-1v3h-2v-4h1v-1h2z"/>
+        <path fill="#211e28" d="M3 0h6v1h1v1h1v1h1v6h-1v1h-1v1H9v1H3v-1H2v-1H1V9H0V3h1V2h1V1h1z"/>
+        <path fill="#3b3645" d="M3 0h6v1H3v1H2v1H1v5H0V3h1V2h1V1h1z"/>
+        <path fill="#111016" d="M11 5h1v4h-1v1h-1v1H9v1H4v-1h4v-1h2V9h1z"/>
+        <path fill="#050406" d="M4 2h4v1h1v1h1v5H9v1H8v1H4v-1H3V9H2V4h1V3h1z"/>
+        <path fill="#ff3347" d="M3 5h2v1H3zM7 5h2v1H7z"/>
+        <path fill="#fff" d="M3 5h1v.5H3zM7 5h1v.5H7z"/>
+        <path fill="#6d0c19" d="M3 6h2v1H3zM7 6h2v1H7z"/>
+      </svg>
+    </div>
+  </div>
+</header>
+<div class="notice"><p class="in">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p></div>
+
+<main>
+<section class="band" id="hud"><div class="in">
+  <div class="head">
+    <h2>A HUD that lines up</h2>
+    <p>Modules in a column share one width and close up around gaps. Drag them anywhere, change their size and colours, or press Right Shift to edit over your own world.</p>
+  </div>
+  <div class="pick" role="group" aria-label="HUD style">
+    <button id="s-panels" type="button" aria-pressed="true">Panels</button>
+    <button id="s-boxes" type="button" aria-pressed="false">Boxes</button>
+    <button id="s-text" type="button" aria-pressed="false">Text</button>
+    <button id="s-editor" type="button" aria-pressed="false">Editor</button>
+  </div>
+  <img class="shot" id="shot" src="img/hud-panels.jpg" width="1280" height="720" alt="The HUD in Panels style, with FPS, coordinates, effects, keystrokes and armor around the screen">
+  <p class="cap" id="cap">Panels: each column is one joined panel.</p>
+  <div class="mods">
+    <div><h3>Info</h3><ul><li>Watermark</li><li>FPS</li><li>FPS graph, with 1% low</li><li>Clicks per second</li><li>Ping</li><li>Server</li><li>Clock</li><li>Playtime</li><li>Memory</li></ul></div>
+    <div><h3>World</h3><ul><li>Coordinates</li><li>Rotation</li><li>Light level</li><li>Compass</li><li>Looking at</li><li>Speed</li><li>Game time</li><li>Day counter</li></ul></div>
+    <div><h3>Player</h3><ul><li>Potion effects</li><li>Keystrokes</li><li>Saturation</li><li>Armor status</li><li>Item counter</li><li>Movement</li><li>Combo</li><li>Reach</li></ul></div>
+  </div>
+  <p class="cap">All 25 can be switched off. Some servers restrict combo and reach displays, so check their rules first. The HUD mod runs on 26.4.1, 1.21.11 and 1.8.9.</p>
+</div></section>
+
+<section class="band red" id="launcher"><div class="in two">
+  <img class="shot" src="img/launcher-hud.jpg" width="1280" height="780" alt="The launcher's HUD editor, with a module list, a live preview and theme settings">
+  <div>
+    <h2>One launcher for every version</h2>
+    <dl>
+      <dt>Versions</dt><dd>Lists every Java Edition release, snapshot, beta and alpha, and downloads the game files and Java from Mojang.</dd>
+      <dt>Mods</dt><dd>Sets up Fabric, or Legacy Fabric for older versions, and installs mods, resource packs and shaders from Modrinth.</dd>
+      <dt>Profiles</dt><dd>Each profile keeps its own version, mods, worlds and memory setting.</dd>
+      <dt>HUD editor</dt><dd>Shares one layout with the game, so a change in either shows up in the other.</dd>
+    </dl>
+  </div>
+</div></section>
+
+<section class="band" id="sign-in"><div class="in">
+  <div class="head">
+    <h2>You need to own the game</h2>
+    <p>Nullscape has no offline mode. Playing always needs a Microsoft account that owns Minecraft: Java Edition.</p>
+  </div>
+  <ol class="steps">
+    <li><h3>Sign in with Microsoft</h3><p>The launcher shows a short code. You enter it and sign in on Microsoft's own website.</p></li>
+    <li><h3>Ownership check</h3><p>Minecraft's services confirm that the account has a Java Edition profile. Without one, sign-in stops here.</p></li>
+    <li><h3>Play</h3><p>The game starts with your own account, name and skin.</p></li>
+  </ol>
+  <div class="facts">
+    <div><b>Your password</b><p>Nullscape never sees it. You only type it on Microsoft's website.</p></div>
+    <div><b>Saved sign-in</b><p>Tokens are encrypted by Windows, stay on your PC, and are only sent to Microsoft, Xbox Live and Mojang.</p></div>
+    <div><b>Game files</b><p>They come straight from Mojang. Nullscape doesn't include or share any part of the game.</p></div>
+    <div><b>Status</b><p>Sign-in needs Mojang's approval for this launcher. It won't work until that is granted.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer id="about"><div class="in">
+  <strong>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</strong>
+  <p>Nullscape is made and run by bpmgaming9, who is responsible for it. For questions, problems or reports, email <a href="mailto:bpmgaming9@gmail.com">bpmgaming9@gmail.com</a>.</p>
+  <p>Nullscape is an independent fan project, themed around Null from Unstable SMP and not affiliated with it. Minecraft is a trademark of Microsoft. Screenshots were taken in the game with Nullscape installed.</p>
+</div></footer>
+
+<script>
+{
+  const styles = {
+    panels: ['hud-panels.jpg', 'Panels: each column is one joined panel.', 'The HUD in Panels style, with FPS, coordinates, effects, keystrokes and armor around the screen'],
+    boxes: ['hud-boxes.jpg', 'Boxes: every module gets its own box, and the top row makes room for a boss bar.', 'The HUD in Boxes style, with a boss bar at the top of the screen'],
+    text: ['hud-text.jpg', 'Text: no backgrounds at all.', 'The HUD in Text style, with no backgrounds'],
+    editor: ['editor.jpg', 'Editor: press Right Shift in game to move and change modules.', 'The in-game HUD editor with the Keystrokes module selected'],
+  };
+  const shot = document.getElementById('shot'), cap = document.getElementById('cap');
+  for (const [name, [file, text, alt]] of Object.entries(styles)) {
+    document.getElementById('s-' + name).addEventListener('click', (e) => {
+      for (const b of document.querySelectorAll('.pick button')) b.setAttribute('aria-pressed', String(b === e.currentTarget));
+      shot.src = 'img/' + file;
+      shot.alt = alt;
+      cap.textContent = text;
+    });
+  }
+}
+</script>
+</body>
+</html>
